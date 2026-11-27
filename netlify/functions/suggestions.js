@@ -8,7 +8,7 @@ const { round, formatINR } = require('./_lib/money');
 const db = require('./_lib/db');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const TIMEOUT_MS = 8000;
 
 function generateRuleBasedSuggestions(kpis, lowStockCount, topExpenses) {

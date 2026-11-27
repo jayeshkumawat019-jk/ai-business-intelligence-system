@@ -130,6 +130,11 @@ async function sendMessage(question) {
 
   try {
     const res = await api.post('/api/assistant', {
+        // If a previous pending action exists, include it to confirm
+        ...(pendingAction ? { confirmAction: pendingAction } : {}),
+        question,
+        history: chatHistory.slice(-10)
+      });
       question,
       history: chatHistory.slice(-10)
     });

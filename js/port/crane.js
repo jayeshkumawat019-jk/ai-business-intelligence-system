@@ -17,19 +17,19 @@ export function buildGantryCranes(THREE) {
   });
 
   const craneOrangeMat = new THREE.MeshStandardMaterial({
-    color: 0xd94e1f, // Classic Port Gantry Red-Orange
-    roughness: 0.48,
-    metalness: 0.38
+    color: 0xb84323, // Weathered International Port Gantry Red-Orange
+    roughness: 0.58,
+    metalness: 0.35
   });
   const craneDarkSteelMat = new THREE.MeshStandardMaterial({
-    color: 0x1e293b,
-    roughness: 0.55,
-    metalness: 0.55
+    color: 0x263140,
+    roughness: 0.6,
+    metalness: 0.5
   });
   const craneWhiteMat = new THREE.MeshStandardMaterial({
-    color: 0xe2e8f0,
-    roughness: 0.5,
-    metalness: 0.25
+    color: 0xd8dee6,
+    roughness: 0.55,
+    metalness: 0.2
   });
   const cableMat = new THREE.MeshStandardMaterial({
     color: 0x94a3b8,

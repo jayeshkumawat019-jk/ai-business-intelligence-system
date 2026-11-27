@@ -8,33 +8,37 @@ export const CONTAINER_DIMS = {
 };
 
 export const SHIPPING_COLORS = [
-  0x1d4ed8, // Cobalt Blue
-  0xc2410c, // Industrial Rust Orange
-  0x0f766e, // Evergreen Teal
-  0xb45309, // Amber Gold
-  0x334155, // Gunmetal Slate
-  0x991b1b, // Crimson Oxide
-  0x0369a1  // Ocean Cerulean
+  0x2b4c7e, // Weathered Maritime Blue
+  0xa64429, // Faded Rust Orange
+  0x245953, // Deep Sea Evergreen
+  0xa17229, // Muted Industrial Ochre
+  0x475569, // Weathered Slate
+  0x7c2d2d, // Oxidized Oxide Red
+  0x2c647d  // Faded Ocean Teal
 ];
 
 export function createContainerMaterialArray(THREE, textures, colorHex) {
   const sideMat = new THREE.MeshStandardMaterial({
     map: textures.corrugatedSide,
+    bumpMap: textures.corrugatedBump,
+    bumpScale: 0.08,
     color: colorHex,
-    roughness: 0.55,
-    metalness: 0.35
+    roughness: 0.68,
+    metalness: 0.28
   });
   const doorMat = new THREE.MeshStandardMaterial({
     map: textures.containerDoor,
     color: colorHex,
-    roughness: 0.5,
-    metalness: 0.4
+    roughness: 0.62,
+    metalness: 0.32
   });
   const roofMat = new THREE.MeshStandardMaterial({
     map: textures.corrugatedSide,
+    bumpMap: textures.corrugatedBump,
+    bumpScale: 0.06,
     color: colorHex,
-    roughness: 0.6,
-    metalness: 0.3
+    roughness: 0.72,
+    metalness: 0.25
   });
   // BoxGeometry face order: +X, -X, +Y, -Y, +Z, -Z
   return [sideMat, sideMat, roofMat, roofMat, doorMat, doorMat];
@@ -227,10 +231,31 @@ export function buildCargoShip(THREE, textures) {
 
   const funnelBand = new THREE.Mesh(
     new THREE.BoxGeometry(4.32, 1.8, 5.62),
-    new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.5 })
+    new THREE.MeshStandardMaterial({ color: 0xb84323, roughness: 0.55 })
   );
   funnelBand.position.set(0, 13.4, -5.8);
   bridgeGroup.add(funnelBand);
+
+  // Free-fall Lifeboats on Port & Starboard Davits
+  [-11.2, 11.2].forEach(lx => {
+    const lifeboat = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 1.3, 4.2),
+      new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.45 })
+    );
+    lifeboat.position.set(lx, 4.2, -1.5);
+    lifeboat.castShadow = true;
+    bridgeGroup.add(lifeboat);
+  });
+
+  // Subtle Waterline Wake / Foam Collar around hull
+  const wakeMesh = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(hullShape, { depth: 0.08, bevelEnabled: false }),
+    new THREE.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.22 })
+  );
+  wakeMesh.geometry.rotateX(-Math.PI / 2);
+  wakeMesh.position.y = 0.06;
+  wakeMesh.scale.set(1.035, 1, 1.02);
+  shipGroup.add(wakeMesh);
 
   // Navigation Lights (Green Starboard, Red Port)
   const stbdLight = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
@@ -288,8 +313,10 @@ export function buildCargoShip(THREE, textures) {
   const instGeo = new THREE.BoxGeometry(CONTAINER_DIMS.w, CONTAINER_DIMS.h, CONTAINER_DIMS.l);
   const instMat = new THREE.MeshStandardMaterial({
     map: textures.corrugatedSide,
-    roughness: 0.55,
-    metalness: 0.35
+    bumpMap: textures.corrugatedBump,
+    bumpScale: 0.08,
+    roughness: 0.68,
+    metalness: 0.28
   });
   const shipContainersInst = new THREE.InstancedMesh(instGeo, instMat, staticTransforms.length);
   shipContainersInst.castShadow = true;

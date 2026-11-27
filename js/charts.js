@@ -21,6 +21,14 @@ export const CHART_COLORS = {
 };
 
 function getOrCreateCanvas(containerId) {
+  if (window.Chart && document.body.classList.contains('immersive-3d-active')) {
+    window.Chart.defaults.color = '#cbd5e1';
+    window.Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.14)';
+  } else if (window.Chart) {
+    window.Chart.defaults.color = '#57534E';
+    window.Chart.defaults.borderColor = 'rgba(28, 25, 23, 0.08)';
+  }
+
   const container = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
   if (!container) return null;
 

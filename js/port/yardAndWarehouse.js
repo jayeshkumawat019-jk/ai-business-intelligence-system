@@ -12,8 +12,10 @@ export function buildYardAndWarehouse(THREE, textures) {
   // =========================================================================
   const dockMat = new THREE.MeshStandardMaterial({
     map: textures.dockSurface,
-    roughness: 0.88,
-    metalness: 0.08
+    bumpMap: textures.dockBump,
+    bumpScale: 0.05,
+    roughness: 0.9,
+    metalness: 0.04
   });
 
   // Main Concrete Quay & Yard Platform (X = 0..135, Z = -115..115, top Y = 3.0)
@@ -23,13 +25,13 @@ export function buildYardAndWarehouse(THREE, textures) {
   envGroup.add(dockSlab);
 
   // Yellow Quay Edge Safety Coping & Rubber Fenders along X = 0
-  const hazardMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6 });
+  const hazardMat = new THREE.MeshStandardMaterial({ color: 0xca8a04, roughness: 0.65 });
   const quayEdge = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 228), hazardMat);
   quayEdge.position.set(0.25, 3.05, 0);
   envGroup.add(quayEdge);
 
-  const fenderMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
-  const bollardMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5, metalness: 0.6 });
+  const fenderMat = new THREE.MeshStandardMaterial({ color: 0x181c24, roughness: 0.92 });
+  const bollardMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55, metalness: 0.55 });
   for (let z = -70; z <= 70; z += 14) {
     const fender = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.4, 2.2), fenderMat);
     fender.position.set(-0.25, 1.9, z);
@@ -42,8 +44,8 @@ export function buildYardAndWarehouse(THREE, textures) {
   function bolsterPos(m, x, y, z) { m.position.set(x, y, z); }
 
   // Asphalt Road Strips (Loading Lane X = 11.5, Passing X = 15.8, Transit X = 24.5, Warehouse X = 74.0)
-  const asphaltMat = new THREE.MeshStandardMaterial({ color: 0x161b24, roughness: 0.92 });
-  const stripeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.6 });
+  const asphaltMat = new THREE.MeshStandardMaterial({ color: 0x262b33, roughness: 0.94, metalness: 0.02 });
+  const stripeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.7 });
 
   [11.5, 15.8, 24.5, 74.0].forEach(rx => {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 220), asphaltMat);
@@ -111,8 +113,10 @@ export function buildYardAndWarehouse(THREE, textures) {
   const yardGeo = new THREE.BoxGeometry(CONTAINER_DIMS.w, CONTAINER_DIMS.h, CONTAINER_DIMS.l);
   const yardMat = new THREE.MeshStandardMaterial({
     map: textures.corrugatedSide,
-    roughness: 0.58,
-    metalness: 0.32
+    bumpMap: textures.corrugatedBump,
+    bumpScale: 0.08,
+    roughness: 0.68,
+    metalness: 0.28
   });
   const yardInst = new THREE.InstancedMesh(yardGeo, yardMat, yardTransforms.length);
   yardInst.castShadow = true;
@@ -364,6 +368,105 @@ export function buildYardAndWarehouse(THREE, textures) {
   });
 
   envGroup.add(warehouseGroup);
+
+  // =========================================================================
+  // 4. PORT OPERATIONS CONTROL TOWER & ADMIN BUILDING (X = 24, Z = -68)
+  // =========================================================================
+  const towerGroup = new THREE.Group();
+  towerGroup.position.set(24, 3.0, -68);
+
+  const concreteWallMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.85, metalness: 0.05 });
+  const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.5 });
+  const officeGlassMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.08, metalness: 0.92 });
+
+  // Ground & 2nd floor operations wing
+  const adminBase = new THREE.Mesh(new THREE.BoxGeometry(12, 7.5, 16), concreteWallMat);
+  adminBase.position.set(0, 3.75, 0);
+  adminBase.castShadow = true;
+  adminBase.receiveShadow = true;
+  towerGroup.add(adminBase);
+
+  // 3rd Floor Cantilevered Observation Control Room
+  const controlRoom = new THREE.Mesh(new THREE.BoxGeometry(13.5, 3.8, 13.5), darkTrimMat);
+  controlRoom.position.set(0, 9.4, 0);
+  controlRoom.castShadow = true;
+  towerGroup.add(controlRoom);
+
+  const controlGlass = new THREE.Mesh(new THREE.BoxGeometry(13.65, 2.3, 13.65), officeGlassMat);
+  controlGlass.position.set(0, 9.6, 0);
+  towerGroup.add(controlGlass);
+
+  // Warm interior office glow inside control room
+  const interiorLight = new THREE.PointLight(0xfef3c7, 0.7, 22);
+  interiorLight.position.set(0, 9.5, 0);
+  towerGroup.add(interiorLight);
+
+  // Rooftop Radar & Comms Mast
+  const roofDeck = new THREE.Mesh(new THREE.BoxGeometry(14, 0.4, 14), concreteWallMat);
+  roofDeck.position.set(0, 11.5, 0);
+  towerGroup.add(roofDeck);
+
+  const towerMast = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.35, 6.5, 8), mastMat);
+  towerMast.position.set(0, 14.8, 0);
+  towerGroup.add(towerMast);
+
+  envGroup.add(towerGroup);
+
+  // =========================================================================
+  // 5. CONTAINER YARD REACH STACKER (X = 56.5, Z = -18)
+  // =========================================================================
+  const reachStacker = new THREE.Group();
+  reachStacker.position.set(56.5, 3.0, -18);
+
+  const rsBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 6.4), new THREE.MeshStandardMaterial({ color: 0xb84323, roughness: 0.55 }));
+  rsBody.position.set(0, 1.6, 0);
+  rsBody.castShadow = true;
+  reachStacker.add(rsBody);
+
+  const rsCab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.7, 2.0), darkTrimMat);
+  rsCab.position.set(0, 2.9, 0.8);
+  reachStacker.add(rsCab);
+
+  // Angled telescopic boom
+  const rsBoom = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 7.5), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }));
+  rsBoom.position.set(0, 3.8, 1.2);
+  rsBoom.rotation.x = -0.52;
+  rsBoom.castShadow = true;
+  reachStacker.add(rsBoom);
+
+  [[-1.35, 2.2], [1.35, 2.2], [-1.25, -2.2], [1.25, -2.2]].forEach(([wx, wz]) => {
+    const rw = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.55, 14), flWheelMat);
+    rw.rotation.z = Math.PI / 2;
+    rw.position.set(wx, 0.85, wz);
+    rw.castShadow = true;
+    reachStacker.add(rw);
+  });
+  envGroup.add(reachStacker);
+
+  // =========================================================================
+  // 6. PERIMETER SECURITY FENCE & DISTANT HARBOR FEEDER VESSEL
+  // =========================================================================
+  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.6, metalness: 0.5 });
+  for (let z = -96; z <= 96; z += 12) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.6, 6), fenceMat);
+    post.position.set(126, 4.3, z);
+    envGroup.add(post);
+  }
+  const fenceRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 192), fenceMat);
+  fenceRail.position.set(126, 5.4, 0);
+  envGroup.add(fenceRail);
+
+  // Distant Feeder Ship anchored in outer harbor (X = -115, Z = -95) for scale & depth
+  const distantShip = new THREE.Group();
+  distantShip.position.set(-115, 0, -95);
+  distantShip.rotation.y = 0.25;
+  const dsHull = new THREE.Mesh(new THREE.BoxGeometry(14, 6.5, 64), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+  dsHull.position.y = 2.5;
+  distantShip.add(dsHull);
+  const dsBridge = new THREE.Mesh(new THREE.BoxGeometry(12, 8.5, 7), new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.6 }));
+  dsBridge.position.set(0, 9.5, -24);
+  distantShip.add(dsBridge);
+  envGroup.add(distantShip);
 
   return {
     envGroup,

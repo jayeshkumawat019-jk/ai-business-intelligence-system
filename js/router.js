@@ -3,6 +3,7 @@
 import { api } from './api.js';
 import { charts } from './charts.js';
 import { ui } from './ui.js';
+import { portWorld } from './port/portWorld.js';
 
 const routes = new Map();
 let currentRouteCleanups = [];
@@ -52,6 +53,8 @@ export const router = {
     const overlay = document.querySelector('.sidebar-overlay');
 
     if (cleanHash === '#/login') {
+      portWorld.setSuspended(true);
+      document.body.classList.remove('immersive-3d-active');
       if (appContainer) appContainer.style.display = 'none';
       if (loginContainer) loginContainer.style.display = 'flex';
       // Mount login
@@ -60,6 +63,7 @@ export const router = {
     } else {
       if (loginContainer) loginContainer.style.display = 'none';
       if (appContainer) appContainer.style.display = 'flex';
+      portWorld.focusModule(cleanHash);
     }
 
     // Update Sidebar active state

@@ -462,61 +462,67 @@ export async function mountPortExperience(container) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.0;
   canvasLayer.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x070d18);
-  scene.fog = new THREE.FogExp2(0x08101e, 0.0024);
+  scene.fog = new THREE.FogExp2(0xc7d6e4, 0.00155);
 
-  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.5, 650);
+  const skyCanvas = document.createElement('canvas');
+  skyCanvas.width = 512;
+  skyCanvas.height = 256;
+  const sCtx = skyCanvas.getContext('2d');
+  const skyGrad = sCtx.createLinearGradient(0, 0, 0, 256);
+  skyGrad.addColorStop(0.0, '#4f7ca6');
+  skyGrad.addColorStop(0.42, '#94b6d2');
+  skyGrad.addColorStop(0.55, '#dbe6ef');
+  skyGrad.addColorStop(1.0, '#9aa5b1');
+  sCtx.fillStyle = skyGrad;
+  sCtx.fillRect(0, 0, 512, 256);
+  const skyTex = new THREE.CanvasTexture(skyCanvas);
+  skyTex.mapping = THREE.EquirectangularReflectionMapping;
+  skyTex.encoding = THREE.sRGBEncoding;
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromEquirectangular(skyTex).texture;
+  scene.background = skyTex;
+  pmrem.dispose();
+
+  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.5, 700);
   camera.position.set(...CAMERA_KEYFRAMES[0].pos);
 
-  // Lighting Setup (Golden Dusk Horizon + Crisp Moonlight / Port Floodlights)
-  const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.65);
-  scene.add(hemiLight);
+  // Photorealistic Coastal Daylight Lighting
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x6b7280, 0.85));
+  scene.add(new THREE.AmbientLight(0xe2e8f0, 0.25));
 
-  const sunLight = new THREE.DirectionalLight(0xffedd5, 1.45);
-  sunLight.position.set(75, 82, 55);
+  const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.05);
+  sunLight.position.set(95, 105, 65);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.width = 2048;
   sunLight.shadow.mapSize.height = 2048;
-  sunLight.shadow.camera.near = 10;
-  sunLight.shadow.camera.far = 260;
-  const d = 95;
+  sunLight.shadow.camera.near = 15;
+  sunLight.shadow.camera.far = 310;
+  const d = 105;
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
-  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.bias = -0.0004;
   scene.add(sunLight);
 
-  // Rim light from ocean side to sculpt dark hull & cranes
-  const oceanRimLight = new THREE.DirectionalLight(0x38bdf8, 0.55);
-  oceanRimLight.position.set(-80, 35, -40);
-  scene.add(oceanRimLight);
-
-  // Warm industrial floodlights over crane bay & warehouse
-  const craneSpot = new THREE.PointLight(0xfb923c, 1.1, 65);
-  craneSpot.position.set(11.5, 24, 0);
-  scene.add(craneSpot);
-
-  const warehouseSpot = new THREE.PointLight(0xfef3c7, 0.9, 60);
-  warehouseSpot.position.set(92, 18, 0);
-  scene.add(warehouseSpot);
-
-  // Animated Procedural Ocean (Vertex-displaced water surface for X < 15)
-  const oceanGeo = new THREE.PlaneGeometry(360, 420, 48, 48);
+  // Realistic Harbor Water Surface with Sky Reflections
+  const oceanGeo = new THREE.PlaneGeometry(420, 460, 48, 48);
   oceanGeo.rotateX(-Math.PI / 2);
   const oceanMat = new THREE.MeshStandardMaterial({
-    color: 0x07243d,
-    roughness: 0.22,
-    metalness: 0.78,
-    flatShading: false
+    color: 0x16425b,
+    roughness: 0.18,
+    metalness: 0.65,
+    envMapIntensity: 1.2
   });
   const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
-  oceanMesh.position.set(-160, 0, 0);
+  oceanMesh.position.set(-180, 0, 0);
   oceanMesh.receiveShadow = true;
   scene.add(oceanMesh);
 

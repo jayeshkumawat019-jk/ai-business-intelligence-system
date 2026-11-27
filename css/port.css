@@ -137,12 +137,10 @@ body.port-cinema-mode #router-view {
 }
 
 .port-eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f97316;
-  box-shadow: 0 0 10px #f97316;
-  animation: portPulse 2s infinite;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #d97706;
 }
 
 @keyframes portPulse {

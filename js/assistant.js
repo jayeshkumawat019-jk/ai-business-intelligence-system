@@ -4,6 +4,7 @@ import { api } from './api.js';
 import { ui } from './ui.js';
 
 let chatHistory = [];
+let pendingAction = null; // holds pending confirmation from AI
 let isAssistantThinking = false;
 
 export async function mountAssistant(container) {
@@ -130,14 +131,13 @@ async function sendMessage(question) {
 
   try {
     const res = await api.post('/api/assistant', {
-        // If a previous pending action exists, include it to confirm
+        // Include pending action if present for confirmation
         ...(pendingAction ? { confirmAction: pendingAction } : {}),
         question,
         history: chatHistory.slice(-10)
       });
-      question,
-      history: chatHistory.slice(-10)
-    });
+      // Clear pending action after sending
+      pendingAction = null;
 
     const answer = res.answer || 'No response returned.';
     chatHistory.push({ role: 'assistant', content: answer });

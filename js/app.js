@@ -1,18 +1,18 @@
 // js/app.js - Main Client Application Entrypoint
 // Registers all 25 Business Intelligence modules + Login flow & Shell interactions
 
-import router from './router.js';
-import api from './api.js';
-import ui from './ui.js';
+import { router } from './router.js';
+import { api } from './api.js';
+import { ui } from './ui.js';
 
 import { mountLogin } from './auth.js';
+import { mountPortExperience } from './port/portExperience.js';
 import { mountDashboard } from './dashboard.js';
 import { mountAssistant } from './assistant.js';
 import { mountPrediction } from './prediction.js';
 import { mountComparison } from './comparison.js';
 import { mountSuggestions } from './suggestions.js';
-import { mountReports } from './reports.js';
-import { mountSales } from './sales.js';
+import { mountReports } from './reports.js';import { mountSales } from './sales.js';
 import { mountExpenses } from './expenses.js';
 import { mountProfitLoss } from './profitLoss.js';
 import { mountInvoices } from './invoices.js';
@@ -30,10 +30,11 @@ import { mountImportExport } from './importExport.js';
 import { mountReminders } from './reminders.js';
 import { mountGoals } from './goals.js';
 import { mountDocuments } from './documents.js';
-import { mountDataImportExport } from './dataImportExport.js';
+import { mount as mountDataImportExport } from './dataImportExport.js';
 
 // Searchable directory of all modules for the global topbar search
 const MODULE_DIRECTORY = [
+  { path: '#/port', title: '3D Global Trade Port', keywords: ['3d', 'port', 'ship', 'crane', 'warehouse', 'truck', 'simulation'] },
   { path: '#/dashboard', title: 'Executive Dashboard', keywords: ['kpi', 'summary', 'overview', 'home', 'revenue'] },
   { path: '#/assistant', title: 'AI Business Assistant', keywords: ['ai', 'chat', 'gemini', 'bot', 'help', 'ask'] },
   { path: '#/prediction', title: 'Sales & Profit Prediction', keywords: ['forecast', 'predict', 'regression', 'trend'] },
@@ -62,8 +63,9 @@ const MODULE_DIRECTORY = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Register All 26 Routes
+  // 1. Register All Routes (Login + 3D Port + 25 ERP Modules)
   router.register('#/login', mountLogin, { title: 'Sign In' });
+  router.register('#/port', mountPortExperience, { title: '3D Global Trade Engine' });
   router.register('#/dashboard', mountDashboard, { title: 'Executive Dashboard' });
   router.register('#/assistant', mountAssistant, { title: 'AI Business Assistant' });
   router.register('#/prediction', mountPrediction, { title: 'Sales & Profit Forecast' });

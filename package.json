@@ -5,6 +5,7 @@
   "main": "index.html",
   "type": "commonjs",
   "scripts": {
+    "start": "node test/local-server.js",
     "dev": "netlify dev",
     "test": "node test/self-test.js"
   },

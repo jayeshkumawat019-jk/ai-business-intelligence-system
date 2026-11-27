@@ -1,0 +1,484 @@
+/* css/port.css - Dark Industrial Styling for the 3D Global Trade Port Experience */
+
+.port-experience-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #070b12;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Cinema Fullscreen Mode: hides sidebar/topbar when toggled for pure immersion */
+body.port-cinema-mode #sidebar {
+  transform: translateX(-100%);
+  position: fixed;
+  z-index: 90;
+}
+body.port-cinema-mode #main-wrapper {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+body.port-cinema-mode #topbar {
+  background: rgba(11, 15, 25, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  color: #f8fafc;
+}
+body.port-cinema-mode #topbar .page-breadcrumb {
+  color: #f8fafc;
+}
+body.port-cinema-mode #router-view {
+  padding: 0 !important;
+}
+
+/* Fixed 3D WebGL Canvas Layer */
+#port-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 60% 35%, #132238 0%, #070b12 75%);
+  pointer-events: auto;
+}
+
+#port-canvas-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Subtle Vignette for Cinematic Contrast */
+.port-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 52%, rgba(5, 8, 15, 0.55) 100%),
+    linear-gradient(180deg, rgba(7, 11, 18, 0.45) 0%, transparent 18%, transparent 82%, rgba(7, 11, 18, 0.65) 100%);
+}
+
+/* Scrollable Storytelling Layer */
+#port-scroll-container {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.port-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 2.5rem 4rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.port-section-hero {
+  align-items: flex-end;
+  padding-bottom: 6.5rem;
+}
+
+.port-section-right {
+  justify-content: flex-end;
+}
+
+.port-section-left {
+  justify-content: flex-start;
+}
+
+.port-section-center {
+  justify-content: center;
+}
+
+/* Glassmorphic Storytelling Cards */
+.port-glass-panel {
+  pointer-events: auto;
+  max-width: 480px;
+  width: 100%;
+  background: rgba(12, 17, 29, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.port-glass-panel:hover {
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.port-glass-wide {
+  max-width: 980px;
+}
+
+.port-hero-panel {
+  max-width: 640px;
+  background: rgba(9, 13, 22, 0.64);
+}
+
+.port-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fb923c;
+  margin-bottom: 0.85rem;
+}
+
+.port-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 10px #f97316;
+  animation: portPulse 2s infinite;
+}
+
+@keyframes portPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.3); }
+}
+
+.port-hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #ffffff;
+  margin: 0 0 0.9rem;
+}
+
+.port-section-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+}
+
+.port-body-text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 1.25rem;
+}
+
+/* Metric Mini-Grid inside Glass Panels */
+.port-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.port-metric-box {
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.port-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 0.25rem;
+}
+
+.port-metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.port-metric-val.accent {
+  color: #fb923c;
+}
+
+.port-metric-val.success {
+  color: #4ade80;
+}
+
+/* Scroll Indicator */
+.port-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.port-scroll-mouse {
+  width: 18px;
+  height: 28px;
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
+  border-radius: 10px;
+  position: relative;
+}
+
+.port-scroll-mouse::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 6px;
+  background: #fb923c;
+  border-radius: 2px;
+  animation: portScrollWheel 1.6s infinite;
+}
+
+@keyframes portScrollWheel {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 9px); }
+}
+
+/* Floating HUD Controls (Bottom Dock + Top Right Quick Bar) */
+.port-hud-topbar {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.port-hud-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(11, 15, 25, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 0.55rem 0.9rem;
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.7);
+  max-width: calc(100vw - 24px);
+  pointer-events: auto;
+}
+
+.port-hud-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.port-hud-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.port-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(30, 41, 59, 0.72);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  padding: 0.38rem 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.port-hud-btn:hover {
+  background: rgba(51, 65, 85, 0.9);
+  border-color: rgba(249, 115, 22, 0.5);
+  color: #ffffff;
+}
+
+.port-hud-btn.active {
+  background: #ea580c;
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+.port-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  padding: 0 0.4rem;
+}
+
+.port-progress-track {
+  width: 68px;
+  height: 5px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.port-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ea580c, #fb923c);
+  transition: width 0.12s linear;
+}
+
+/* Interactive Section Inputs inside Dark Glass */
+.port-dark-input,
+.port-dark-select {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  color: #f8fafc;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.port-dark-input:focus,
+.port-dark-select:focus {
+  border-color: #f97316;
+}
+
+.port-btn-accent {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.port-btn-accent:hover {
+  filter: brightness(1.1);
+}
+
+.port-btn-ghost {
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.port-btn-ghost:hover {
+  background: rgba(51, 65, 85, 0.85);
+  color: #ffffff;
+}
+
+/* Section Stepper Rail (Right edge) */
+.port-section-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  pointer-events: auto;
+}
+
+.port-rail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.32);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.port-rail-dot.active {
+  background: #f97316;
+  border-color: #fb923c;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.75);
+}
+
+/* WebGL Fallback Banner */
+.port-webgl-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #0b1120 0%, #1e293b 50%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Responsive Mobile Adaptation */
+@media (max-width: 900px) {
+  .port-section {
+    padding: 5rem 1rem 6rem;
+    align-items: flex-end;
+  }
+  .port-glass-panel {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+  .port-hud-topbar {
+    top: 70px;
+    right: 10px;
+  }
+  .port-hud-dock {
+    bottom: 10px;
+    padding: 0.45rem 0.6rem;
+    gap: 0.4rem;
+  }
+  .port-section-rail {
+    display: none;
+  }
+  .port-hud-divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .port-eyebrow-dot,
+  .port-scroll-mouse::after {
+    animation: none !important;
+  }
+}

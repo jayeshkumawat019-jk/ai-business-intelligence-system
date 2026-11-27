@@ -70,7 +70,7 @@ async function runTests() {
 
   const endpoints = [
     { name: '1. Dashboard (/api/dashboard)', fn: 'dashboard', event: { httpMethod: 'GET', headers: authHeaders } },
-    { name: '2. AI Assistant (/api/assistant)', fn: 'assistant', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ message: 'What is our total revenue?' }) } },
+    { name: '2. AI Assistant (/api/assistant)', fn: 'assistant', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ question: 'What is our total revenue this year?' }) } },
     { name: '3. Sales Management (/api/sales)', fn: 'sales', event: { httpMethod: 'GET', headers: authHeaders, queryStringParameters: { view: 'monthly' } } },
     { name: '4. Expense Management (/api/expenses)', fn: 'expenses', event: { httpMethod: 'GET', headers: authHeaders } },
     { name: '5. Profit & Loss (/api/profit-loss)', fn: 'profit-loss', event: { httpMethod: 'GET', headers: authHeaders, queryStringParameters: { startDate: '2025-12-01', endDate: '2026-11-30' } } },
@@ -81,8 +81,8 @@ async function runTests() {
     { name: '10. Payment Tracking (/api/payments)', fn: 'payments', event: { httpMethod: 'GET', headers: authHeaders } },
     { name: '11. Budget Management (/api/budgets)', fn: 'budgets', event: { httpMethod: 'GET', headers: authHeaders } },
     { name: '12. Cash Flow (/api/cashflow)', fn: 'cashflow', event: { httpMethod: 'GET', headers: authHeaders } },
-    { name: '13. Pricing Calculator (/api/pricing)', fn: 'pricing', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ costPrice: 5000, overheadPercent: 10, desiredMarginPercent: 25, gstRate: 18, discountPercent: 5, fixedMonthlyCost: 50000 }) } },
-    { name: '14. Import & Export (/api/import-export)', fn: 'import-export', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ productValueForeign: 10000, currency: 'USD', freightForeign: 500, insuranceForeign: 200, customsDutyPercent: 7.5, igstPercent: 18, otherChargesINR: 5000, units: 100, portCity: 'Mumbai' }) } },
+    { name: '13. Pricing Calculator (/api/pricing)', fn: 'pricing', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ direct_cost: 5000, overhead_allocation: 500, desired_margin_pct: 25, gst_rate: 18, discount_pct: 5, fixed_overhead_monthly: 50000 }) } },
+    { name: '14. Import & Export (/api/import-export)', fn: 'import-export', event: { httpMethod: 'POST', headers: authHeaders, body: JSON.stringify({ product_value: 10000, currency: 'USD', quantity: 100, freight: 500, insurance: 200, customs_duty_pct: 7.5, igst_pct: 18, other_charges: 5000, port_city: 'Mumbai' }) } },
     { name: '15. Employee Management (/api/employees)', fn: 'employees', event: { httpMethod: 'GET', headers: authHeaders } },
     { name: '16. Tax Calculator (/api/tax)', fn: 'tax', event: { httpMethod: 'GET', headers: authHeaders, queryStringParameters: { period: '2026-10' } } },
     { name: '17. Prediction Forecast (/api/prediction)', fn: 'prediction', event: { httpMethod: 'GET', headers: authHeaders, queryStringParameters: { months: '6' } } },

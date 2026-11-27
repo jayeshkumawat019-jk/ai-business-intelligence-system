@@ -2,8 +2,8 @@
 // Client module for Feature 19: Automatic Business Reports
 // Previews and exports multi-period reports to PDF, Excel, and CSV
 
-import api from './api.js';
-import ui from './ui.js';
+import { api } from './api.js';
+import { ui } from './ui.js';
 
 let currentReport = null;
 
@@ -454,4 +454,4 @@ function exportPDF() {
 }
 
 export const mountReports = mount;
-export default { mount, mountReports };
+export default { mount };

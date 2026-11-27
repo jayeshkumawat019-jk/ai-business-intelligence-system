@@ -2,8 +2,8 @@
 // Client module for Feature 25: Bulk Data Import & Export
 // Provides file parsing (CSV & Excel), column mapping, row-by-row validation results, and full table exports
 
-import api from './api.js';
-import ui from './ui.js';
+import { api } from './api.js';
+import { ui } from './ui.js';
 
 let parsedRows = [];
 let detectedHeaders = [];
@@ -605,5 +605,5 @@ async function exportTableData(tableKey, format) {
   }
 }
 
-export const mountDataImportExport = mount;
-export default { mount, mountDataImportExport };
+export { mount as mountDataImportExport };
+export default { mount };

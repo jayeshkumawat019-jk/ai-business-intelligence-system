@@ -5,17 +5,43 @@
 const { requireAuth } = require('./_lib/auth');
 const { success, error } = require('./_lib/respond');
 const { round } = require('./_lib/money');
-const {
-  validateRequired,
-  validatePositiveNumber,
-  validateNonNegativeNumber,
-  validateDate,
-  validateStringLength,
-  validateEnum,
-  validateGSTNumber,
-  validateEmail,
-  validatePhone
-} = require('./_lib/validate');
+const validate = require('./_lib/validate');
+
+// Local helpers that map onto validate.js's existing API
+function validateRequired(val) {
+  return val !== undefined && val !== null && String(val).trim() !== '';
+}
+function validatePositiveNumber(val) {
+  const n = Number(val);
+  return !isNaN(n) && n > 0;
+}
+function validateNonNegativeNumber(val) {
+  const n = Number(val);
+  return !isNaN(n) && n >= 0;
+}
+function validateDate(val) {
+  if (!val) return false;
+  const d = new Date(val);
+  return !isNaN(d.getTime());
+}
+function validateStringLength(val, max) {
+  return !val || String(val).length <= max;
+}
+function validateEnum(val, allowed) {
+  return allowed.includes(val);
+}
+function validateGSTNumber(val) {
+  if (!val) return true; // optional
+  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(String(val).toUpperCase());
+}
+function validateEmail(val) {
+  if (!val) return true; // optional
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val));
+}
+function validatePhone(val) {
+  if (!val) return true; // optional
+  return /^[0-9]{10,15}$/.test(String(val).replace(/[\s\-\+]/g, ''));
+}
 const db = require('./_lib/db');
 
 const ALLOWED_TABLES = ['sales', 'expenses', 'products', 'customers', 'suppliers', 'invoices', 'employees'];

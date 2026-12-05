@@ -254,7 +254,7 @@ function generateSalarySlipPDF(emp) {
         ['Gross Earnings', `INR ${s.grossSalary.toFixed(2)}`, 'Total Deductions', `INR ${(s.deductions + s.lossOfPay).toFixed(2)}`]
       ],
       theme: 'grid',
-      headStyles: { fillColor: [28, 25, 23], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [7, 29, 73], textColor: [255, 255, 255], fontStyle: 'bold' },
       styles: { fontSize: 9 }
     });
 

@@ -1,4 +1,4 @@
-// js/router.js - Hash-Based SPA Router for 25 Business Intelligence Modules
+// js/router.js - Hash-Based SPA Router for All 25 Business Intelligence Modules + 3D Trade Port
 
 import { api } from './api.js';
 import { charts } from './charts.js';
@@ -53,17 +53,16 @@ export const router = {
     const overlay = document.querySelector('.sidebar-overlay');
 
     if (cleanHash === '#/login') {
-      portWorld.setSuspended(true);
-      document.body.classList.remove('immersive-3d-active');
+      try { portWorld.setSuspended(true); } catch (e) {}
+      document.body.classList.remove('immersive-3d-active', 'port-cinema-mode');
       if (appContainer) appContainer.style.display = 'none';
       if (loginContainer) loginContainer.style.display = 'flex';
-      // Mount login
       await routeEntry.handler(loginContainer);
       return;
     } else {
       if (loginContainer) loginContainer.style.display = 'none';
       if (appContainer) appContainer.style.display = 'flex';
-      portWorld.focusModule(cleanHash);
+      try { portWorld.focusModule(cleanHash); } catch (e) {}
     }
 
     // Update Sidebar active state
@@ -88,14 +87,14 @@ export const router = {
       breadcrumb.textContent = routeEntry.meta.title;
     }
 
-    // Mount View
+    // Mount View safely with isolated error boundary
     const routerView = document.getElementById('router-view');
     if (routerView) {
-      routerView.innerHTML = `
-        <div style="display:flex;justify-content:center;align-items:center;padding:4rem;">
-          <div class="spinner" style="width:28px;height:28px;"></div>
-        </div>
-      `;
+      routerView.classList.remove('route-entering');
+      void routerView.offsetWidth;
+      routerView.classList.add('route-entering');
+
+      routerView.innerHTML = ui.renderLoadingState('Loading module data...');
 
       try {
         await routeEntry.handler(routerView);
@@ -103,13 +102,12 @@ export const router = {
         window.scrollTo(0, 0);
       } catch (err) {
         console.error(`Error rendering route ${cleanHash}:`, err);
-        routerView.innerHTML = `
-          <div class="card" style="padding: 2rem; text-align: center; margin: 2rem auto; max-width: 500px;">
-            <h3 style="color:var(--status-danger-text); margin-bottom: 0.5rem;">Failed to load view</h3>
-            <p style="color:var(--text-secondary); margin-bottom: 1.5rem;">${ui.escapeHtml(err.message)}</p>
-            <button class="btn btn-secondary" onclick="window.location.reload()">Reload Application</button>
-          </div>
-        `;
+        ui.renderErrorCard(
+          routerView,
+          'Module Render Notice',
+          err.message || 'Unable to load this view right now.',
+          () => this.navigate(cleanHash)
+        );
       }
     }
   },

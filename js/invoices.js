@@ -158,9 +158,9 @@ function downloadInvoicePDF(inv) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
 
-    // Primary Colors
-    const primaryColor = [28, 25, 23];
-    const accentColor = [37, 99, 235];
+    // Primary Corporate Colors
+    const primaryColor = [7, 29, 73];
+    const accentColor = [11, 59, 145];
 
     // Header Branding
     doc.setFont('helvetica', 'bold');
@@ -220,7 +220,7 @@ function downloadInvoicePDF(inv) {
       head: [['#', 'Item Description', 'Qty', 'Unit Rate', 'Discount', 'GST Rate', 'Tax (INR)', 'Total (INR)']],
       body: tableRows,
       theme: 'striped',
-      headStyles: { fillColor: [28, 25, 23], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [7, 29, 73], textColor: [255, 255, 255], fontStyle: 'bold' },
       styles: { fontSize: 8.5, cellPadding: 3 },
       columnStyles: {
         0: { cellWidth: 10 },

@@ -82,7 +82,7 @@ function renderGrid(items) {
     const isBehind = g.status === 'Behind Pace';
 
     let statusChip = '<span class="chip chip-info">On Track</span>';
-    let ringColor = '#2563EB';
+    let ringColor = '#0B3B91';
 
     if (isAchieved) {
       statusChip = '<span class="chip chip-success" style="font-weight:700;">★ Achieved!</span>';

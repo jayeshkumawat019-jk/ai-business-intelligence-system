@@ -1,5 +1,5 @@
 // js/app.js - Main Client Application Entrypoint
-// Registers all 25 Business Intelligence modules + Login flow & Shell interactions
+// Registers all 25 Business Intelligence modules + 3D Trade Port + Login flow & Shell interactions
 
 import { router } from './router.js';
 import { api } from './api.js';
@@ -12,7 +12,8 @@ import { mountAssistant } from './assistant.js';
 import { mountPrediction } from './prediction.js';
 import { mountComparison } from './comparison.js';
 import { mountSuggestions } from './suggestions.js';
-import { mountReports } from './reports.js';import { mountSales } from './sales.js';
+import { mountReports } from './reports.js';
+import { mountSales } from './sales.js';
 import { mountExpenses } from './expenses.js';
 import { mountProfitLoss } from './profitLoss.js';
 import { mountInvoices } from './invoices.js';
@@ -34,13 +35,13 @@ import { mount as mountDataImportExport } from './dataImportExport.js';
 
 // Searchable directory of all modules for the global topbar search
 const MODULE_DIRECTORY = [
-  { path: '#/port', title: '3D Global Trade Port', keywords: ['3d', 'port', 'ship', 'crane', 'warehouse', 'truck', 'simulation'] },
   { path: '#/dashboard', title: 'Executive Dashboard', keywords: ['kpi', 'summary', 'overview', 'home', 'revenue'] },
   { path: '#/assistant', title: 'AI Business Assistant', keywords: ['ai', 'chat', 'gemini', 'bot', 'help', 'ask'] },
   { path: '#/prediction', title: 'Sales & Profit Prediction', keywords: ['forecast', 'predict', 'regression', 'trend'] },
   { path: '#/comparison', title: 'Period Comparison', keywords: ['compare', 'delta', 'growth', 'quarter', 'month'] },
   { path: '#/suggestions', title: 'AI Growth Suggestions', keywords: ['tips', 'advice', 'optimize', 'cost cutting'] },
   { path: '#/reports', title: 'Automatic Business Reports', keywords: ['statement', 'pdf', 'excel', 'csv', 'audit'] },
+  { path: '#/port', title: '3D Global Trade Port', keywords: ['3d', 'port', 'ship', 'crane', 'warehouse', 'truck', 'simulation'] },
   { path: '#/sales', title: 'Sales Management', keywords: ['revenue', 'orders', 'clients', 'transactions'] },
   { path: '#/expenses', title: 'Expense Management', keywords: ['bills', 'spending', 'costs', 'vouchers'] },
   { path: '#/profit-loss', title: 'Profit & Loss Statement', keywords: ['p&l', 'margins', 'cogs', 'net profit'] },
@@ -119,15 +120,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Global Search Keyboard Shortcut & Navigation
+  // 4. Global Search Dropdown + Keyboard Shortcut
   const searchInput = document.getElementById('global-search-input');
-  if (searchInput) {
-    // Press '/' anywhere to focus search
+  const searchDropdown = document.getElementById('global-search-dropdown');
+
+  if (searchInput && searchDropdown) {
+    const closeDropdown = () => {
+      searchDropdown.classList.remove('open');
+      searchDropdown.innerHTML = '';
+    };
+
+    const renderMatches = (query) => {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        closeDropdown();
+        return [];
+      }
+
+      const matches = MODULE_DIRECTORY.filter(m =>
+        m.title.toLowerCase().includes(q) ||
+        m.path.toLowerCase().includes(q) ||
+        m.keywords.some(k => k.includes(q) || q.includes(k))
+      ).slice(0, 7);
+
+      if (matches.length === 0) {
+        searchDropdown.innerHTML = `<div class="global-search-item" style="cursor:default; color:var(--text-muted);">No matching modules found</div>`;
+      } else {
+        searchDropdown.innerHTML = matches.map((m, idx) => `
+          <div class="global-search-item ${idx === 0 ? 'active' : ''}" data-path="${m.path}" role="option">
+            <span>${ui.escapeHtml(m.title)}</span>
+            <span class="global-search-route">${ui.escapeHtml(m.path)}</span>
+          </div>
+        `).join('');
+
+        searchDropdown.querySelectorAll('.global-search-item[data-path]').forEach(item => {
+          item.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            window.location.hash = item.dataset.path;
+            searchInput.value = '';
+            searchInput.blur();
+            closeDropdown();
+          });
+        });
+      }
+
+      searchDropdown.classList.add('open');
+      return matches;
+    };
+
     window.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         e.preventDefault();
         searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        closeDropdown();
+        searchInput.blur();
       }
+    });
+
+    searchInput.addEventListener('input', () => {
+      renderMatches(searchInput.value);
+    });
+
+    searchInput.addEventListener('blur', () => {
+      setTimeout(closeDropdown, 140);
     });
 
     searchInput.addEventListener('keydown', (e) => {
@@ -135,17 +191,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const query = searchInput.value.trim().toLowerCase();
         if (!query) return;
 
-        // Find best match
-        const match = MODULE_DIRECTORY.find(m => 
-          m.title.toLowerCase().includes(query) ||
-          m.path.toLowerCase().includes(query) ||
-          m.keywords.some(k => k.includes(query) || query.includes(k))
-        );
-
-        if (match) {
-          window.location.hash = match.path;
+        const matches = renderMatches(query);
+        if (matches.length > 0) {
+          window.location.hash = matches[0].path;
           searchInput.value = '';
           searchInput.blur();
+          closeDropdown();
         } else {
           ui.toast(`No matching module found for "${query}"`, 'info');
         }
@@ -155,6 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. Update Quick Badges (Low stock & Reminders)
   updateGlobalAlertBadges();
+  window.addEventListener('hashchange', () => {
+    if (api.isAuthenticated()) updateGlobalAlertBadges();
+  });
 
   // 6. Launch Router
   router.init();
@@ -192,10 +246,12 @@ async function updateGlobalAlertBadges() {
       }
     }
 
-    // Reminders badge
+    // Reminders badge (backend uses is_done and pendingCount)
     if (reminderData.status === 'fulfilled' && reminderData.value) {
       const reminders = reminderData.value.reminders || reminderData.value || [];
-      const pendingCount = Array.isArray(reminders) ? reminders.filter(r => !r.is_completed).length : 0;
+      const pendingCount = typeof reminderData.value.pendingCount === 'number'
+        ? reminderData.value.pendingCount
+        : (Array.isArray(reminders) ? reminders.filter(r => !r.is_done).length : 0);
       const topbarRemindersPill = document.getElementById('topbar-reminders-pill');
       const topbarRemindersCount = document.getElementById('topbar-reminders-count');
 

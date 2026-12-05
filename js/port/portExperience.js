@@ -138,7 +138,7 @@ export async function mountPortExperience(container) {
         <div class="port-status-pill">
           <span id="sim-phase-text">Initializing Port...</span>
           <div class="port-progress-track"><div class="port-progress-fill" id="sim-progress-fill"></div></div>
-          <span id="sim-teu-count" style="color:#fb923c;font-weight:700;">0 TEU</span>
+          <span id="sim-teu-count" style="color:#0B3B91;font-weight:700;">0 TEU</span>
         </div>
       </div>
 
@@ -306,7 +306,7 @@ export async function mountPortExperience(container) {
               <div class="port-metric-box"><div class="port-metric-label">Low Stock Alerts</div><div class="port-metric-val">Loading...</div></div>
             </div>
 
-            <div id="port-bi-activity" style="margin-top:1.1rem; padding-top:1rem; border-top:1px solid rgba(148,163,184,0.16); font-size:0.84rem; color:#cbd5e1;">
+            <div id="port-bi-activity" style="margin-top:1.1rem; padding-top:1rem; border-top:1px solid #E2E8F0; font-size:0.84rem; color:#475569;">
               Loading live ledger activity...
             </div>
           </div>
@@ -334,7 +334,7 @@ export async function mountPortExperience(container) {
                     <option value="SGD">SGD</option>
                   </select>
                   <select class="port-dark-select" id="pie-port">
-                    <option value="Mumbai" selected>Mumbai</option>
+                    <option value="JNPT_Mumbai" selected>JNPT Mumbai</option>
                     <option value="Chennai">Chennai</option>
                     <option value="Mundra">Mundra</option>
                     <option value="Cochin">Cochin</option>
@@ -374,7 +374,7 @@ export async function mountPortExperience(container) {
               <button type="submit" class="port-btn-accent" id="port-ai-btn">Ask AI</button>
             </form>
 
-            <div id="port-ai-answer" style="background:rgba(15,23,42,0.72); border:1px solid rgba(148,163,184,0.18); border-radius:10px; padding:0.85rem; font-size:0.85rem; line-height:1.55; color:#e2e8f0; min-height:64px; margin-bottom:0.85rem;">
+            <div id="port-ai-answer" style="background:#F6F8FB; border:1px solid #E2E8F0; border-radius:6px; padding:0.85rem; font-size:0.85rem; line-height:1.55; color:#0F172A; min-height:64px; margin-bottom:0.85rem;">
               Ask a question above or review top AI strategic suggestions below.
             </div>
 
@@ -861,11 +861,11 @@ async function wireLiveBusinessSections(container) {
         </div>
         <div class="port-metric-box">
           <div class="port-metric-label">Net Profit</div>
-          <div class="port-metric-val accent">${ui.formatCompactINR(k.profit)}</div>
+          <div class="port-metric-val accent">${ui.formatCompactINR(k.netProfit)}</div>
         </div>
         <div class="port-metric-box">
           <div class="port-metric-label">Pending Payments</div>
-          <div class="port-metric-val">${ui.formatCompactINR(k.pendingPayments)}</div>
+          <div class="port-metric-val">${ui.formatCompactINR(k.pendingPaymentsSum)}</div>
         </div>
         <div class="port-metric-box">
           <div class="port-metric-label">Low Stock Items</div>
@@ -875,7 +875,7 @@ async function wireLiveBusinessSections(container) {
     }
     if (actBox && dash && Array.isArray(dash.recentActivity)) {
       const items = dash.recentActivity.slice(0, 3).map(a =>
-        `<span style="display:inline-block; margin-right:1.25rem;">• <strong>${ui.escapeHtml(a.title || a.type)}</strong>: ${ui.escapeHtml(a.description || '')}</span>`
+        `<span style="display:inline-block; margin-right:1.25rem;">&bull; <strong>${ui.escapeHtml(a.title || a.type)}</strong> (${ui.formatCompactINR(a.amount || 0)})</span>`
       ).join('');
       actBox.innerHTML = items || 'All ledgers synced and up to date.';
     }
@@ -890,32 +890,35 @@ async function wireLiveBusinessSections(container) {
   async function runPortImportCalc() {
     if (!ieForm || !ieResult) return;
     try {
+      const portSelectEl = container.querySelector('#pie-port');
+      const portKey = portSelectEl.value || 'JNPT_Mumbai';
+      const portLabel = portSelectEl.selectedOptions?.[0]?.textContent || portKey;
       const payload = {
         product_value: Number(container.querySelector('#pie-val').value || 10000),
         currency: container.querySelector('#pie-cur').value,
-        port_city: container.querySelector('#pie-port').value,
+        port_key: portKey,
         freight: 650,
         insurance: 180,
         customs_duty_pct: Number(container.querySelector('#pie-duty').value || 7.5),
         igst_pct: Number(container.querySelector('#pie-igst').value || 18),
-        other_charges: 8500,
+        port_charges_inr: 8500,
         quantity: Number(container.querySelector('#pie-qty').value || 100)
       };
       const res = await api.post('/api/import-export', payload);
-      const c = res.costing || res;
+      const c = res.costs || res.costing || res;
       const w = res.weather;
       ieResult.innerHTML = `
         <div class="port-metric-box">
           <div class="port-metric-label">Total Landed Cost</div>
-          <div class="port-metric-val accent">${ui.formatCompactINR(c.totalLandedCostINR)}</div>
+          <div class="port-metric-val accent">${ui.formatCompactINR(c.totalLandedCost)}</div>
         </div>
         <div class="port-metric-box">
           <div class="port-metric-label">Cost / Unit</div>
-          <div class="port-metric-val">${ui.formatINR(c.perUnitCostINR)}</div>
+          <div class="port-metric-val">${ui.formatINR(c.perUnitLandedCost)}</div>
         </div>
         <div class="port-metric-box">
-          <div class="port-metric-label">Port Weather (${ui.escapeHtml(payload.port_city)})</div>
-          <div class="port-metric-val">${w && w.tempC !== undefined ? `${w.tempC}°C • ${ui.escapeHtml(w.condition || 'Clear')}` : 'Port Clear'}</div>
+          <div class="port-metric-label">Port Weather (${ui.escapeHtml(portLabel)})</div>
+          <div class="port-metric-val" style="font-size:0.82rem;">${w && w.temperature ? `${ui.escapeHtml(w.temperature)} • ${ui.escapeHtml(w.windSpeed || '')}` : 'Port Clear'}</div>
         </div>
       `;
     } catch (err) {
@@ -956,10 +959,10 @@ async function wireLiveBusinessSections(container) {
     const list = (sugRes.suggestions || sugRes || []).slice(0, 2);
     if (aiSugBox && list.length > 0) {
       aiSugBox.innerHTML = list.map(s => `
-        <div style="background:rgba(30,41,59,0.55); border:1px solid rgba(148,163,184,0.16); border-radius:8px; padding:0.6rem 0.75rem;">
-          <span style="color:#fb923c; font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase;">[${ui.escapeHtml(s.priority || 'HIGH')}]</span>
-          <strong style="color:#f8fafc;"> ${ui.escapeHtml(s.title)}</strong>
-          <div style="color:#94a3b8; margin-top:2px;">${ui.escapeHtml(s.description || s.impact || '')}</div>
+        <div style="background:#F6F8FB; border:1px solid #E2E8F0; border-left:3px solid #0B3B91; border-radius:6px; padding:0.65rem 0.8rem;">
+          <span style="color:#0B3B91; font-family:var(--font-mono); font-size:0.68rem; font-weight:700; text-transform:uppercase;">[${ui.escapeHtml(s.priority || 'HIGH')}]</span>
+          <strong style="color:#071D49;"> ${ui.escapeHtml(s.title)}</strong>
+          <div style="color:#475569; margin-top:2px;">${ui.escapeHtml(s.action || s.description || s.impact || '')}</div>
         </div>
       `).join('');
     }

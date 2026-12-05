@@ -44,7 +44,7 @@ class PersistentPortWorld {
     this.initialized = false;
     this.initializing = false;
     this.suspended = false;
-    this.enabled = true;
+    this.enabled = false;
     this.inspectMode = false;
     this.expandedPanel = false;
     this.currentHash = '#/dashboard';
@@ -386,6 +386,8 @@ class PersistentPortWorld {
       if (bg) bg.style.display = 'none';
       if (pin) pin.style.display = 'none';
       if (toggleBtn) toggleBtn.textContent = '3D Off';
+      const hud = document.getElementById('port-mini-hud');
+      if (hud) hud.style.display = 'none';
     }
   }
 

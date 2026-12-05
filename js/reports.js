@@ -386,8 +386,8 @@ function exportPDF() {
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const meta = currentReport.metadata;
 
-    // Header styling
-    doc.setFillColor(28, 25, 23); // #1C1917
+    // Header styling (Corporate Navy)
+    doc.setFillColor(7, 29, 73); // #071D49
     doc.rect(0, 0, 210, 36, 'F');
 
     doc.setTextColor(255, 255, 255);
@@ -397,7 +397,7 @@ function exportPDF() {
 
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
-    doc.setTextColor(214, 211, 209);
+    doc.setTextColor(191, 219, 254);
     doc.text(meta.title.toUpperCase(), 14, 24);
 
     doc.setFontSize(8);
@@ -428,12 +428,12 @@ function exportPDF() {
         textColor: [41, 37, 36]
       },
       headStyles: {
-        fillColor: [37, 99, 235],
+        fillColor: [11, 59, 145],
         textColor: [255, 255, 255],
         fontStyle: 'bold'
       },
       alternateRowStyles: {
-        fillColor: [248, 246, 240]
+        fillColor: [241, 245, 250]
       },
       margin: { left: 14, right: 14, bottom: 20 },
       didDrawPage: (data) => {

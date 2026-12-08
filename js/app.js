@@ -1,11 +1,13 @@
 // js/app.js - Main Client Application Entrypoint
-// Registers all 25 Business Intelligence modules + 3D Trade Port + Login flow & Shell interactions
+// Registers Public 3D World, Login Portal, Account Profile & All 25 Business Intelligence Modules
 
 import { router } from './router.js';
 import { api } from './api.js';
 import { ui } from './ui.js';
 
+import { mountPravahPublic } from './pravahPublic.js';
 import { mountLogin } from './auth.js';
+import { mountProfile } from './profile.js';
 import { mountPortExperience } from './port/portExperience.js';
 import { mountDashboard } from './dashboard.js';
 import { mountAssistant } from './assistant.js';
@@ -33,15 +35,15 @@ import { mountGoals } from './goals.js';
 import { mountDocuments } from './documents.js';
 import { mount as mountDataImportExport } from './dataImportExport.js';
 
-// Searchable directory of all modules for the global topbar search
 const MODULE_DIRECTORY = [
+  { path: '#/home', title: 'PRAVAH Global 3D World', keywords: ['public', 'world', 'aircraft', 'ship', 'hero'] },
   { path: '#/dashboard', title: 'Executive Dashboard', keywords: ['kpi', 'summary', 'overview', 'home', 'revenue'] },
-  { path: '#/assistant', title: 'AI Business Assistant', keywords: ['ai', 'chat', 'gemini', 'bot', 'help', 'ask'] },
+  { path: '#/assistant', title: 'PRAVAH AI Assistant', keywords: ['ai', 'chat', 'gemini', 'bot', 'help', 'ask'] },
   { path: '#/prediction', title: 'Sales & Profit Prediction', keywords: ['forecast', 'predict', 'regression', 'trend'] },
   { path: '#/comparison', title: 'Period Comparison', keywords: ['compare', 'delta', 'growth', 'quarter', 'month'] },
   { path: '#/suggestions', title: 'AI Growth Suggestions', keywords: ['tips', 'advice', 'optimize', 'cost cutting'] },
   { path: '#/reports', title: 'Automatic Business Reports', keywords: ['statement', 'pdf', 'excel', 'csv', 'audit'] },
-  { path: '#/port', title: '3D Global Trade Port', keywords: ['3d', 'port', 'ship', 'crane', 'warehouse', 'truck', 'simulation'] },
+  { path: '#/port', title: '3D Global Trade Port', keywords: ['3d', 'port', 'ship', 'crane', 'warehouse', 'truck'] },
   { path: '#/sales', title: 'Sales Management', keywords: ['revenue', 'orders', 'clients', 'transactions'] },
   { path: '#/expenses', title: 'Expense Management', keywords: ['bills', 'spending', 'costs', 'vouchers'] },
   { path: '#/profit-loss', title: 'Profit & Loss Statement', keywords: ['p&l', 'margins', 'cogs', 'net profit'] },
@@ -56,19 +58,37 @@ const MODULE_DIRECTORY = [
   { path: '#/suppliers', title: 'Supplier Management', keywords: ['vendors', 'procurement', 'payables'] },
   { path: '#/employees', title: 'Workforce & Payroll', keywords: ['staff', 'attendance', 'salaries', 'salary slip'] },
   { path: '#/pricing', title: 'Product Pricing Calculator', keywords: ['markup', 'margins', 'break even', 'formula'] },
-  { path: '#/import-export', title: 'Import & Export Costing', keywords: ['customs', 'duty', 'frankfurter', 'weather', 'port'] },
+  { path: '#/import-export', title: 'PRAVAH Exim Landed Cost', keywords: ['customs', 'duty', 'frankfurter', 'weather', 'port'] },
   { path: '#/reminders', title: 'Business Reminders', keywords: ['deadlines', 'alerts', 'holidays', 'nager'] },
   { path: '#/goals', title: 'Goal Tracker', keywords: ['milestones', 'targets', 'quarterly', 'progress'] },
   { path: '#/documents', title: 'Document Vault', keywords: ['storage', 'upload', 'receipts', 'contracts', 'files'] },
-  { path: '#/data', title: 'Bulk Data Import & Export', keywords: ['csv', 'excel', 'xlsx', 'ingest', 'backup'] }
+  { path: '#/data', title: 'Bulk Data Import & Export', keywords: ['csv', 'excel', 'xlsx', 'ingest', 'backup'] },
+  { path: '#/profile', title: 'Account Profile & Security', keywords: ['profile', 'password', 'sessions', 'account'] }
 ];
 
+function syncSidebarUser() {
+  const u = api.getUser();
+  const nameEl = document.getElementById('sidebar-user-name');
+  const roleEl = document.getElementById('sidebar-user-role');
+  const avatarEl = document.getElementById('sidebar-user-avatar');
+  if (!u) return;
+  const fullName = u.fullName || u.name || 'Authenticated User';
+  const roleLabel = (u.role || 'analyst').replace(/_/g, ' ');
+  const initials = fullName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'PR';
+  if (nameEl) nameEl.textContent = fullName;
+  if (roleEl) roleEl.textContent = roleLabel;
+  if (avatarEl) avatarEl.textContent = initials;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Register All Routes (Login + 3D Port + 25 ERP Modules)
+  // 1. Register All Routes
+  router.register('#/', mountPravahPublic, { title: 'PRAVAH Global' });
+  router.register('#/home', mountPravahPublic, { title: 'PRAVAH Global' });
   router.register('#/login', mountLogin, { title: 'Sign In' });
+  router.register('#/profile', mountProfile, { title: 'Profile & Security' });
   router.register('#/port', mountPortExperience, { title: '3D Global Trade Engine' });
   router.register('#/dashboard', mountDashboard, { title: 'Executive Dashboard' });
-  router.register('#/assistant', mountAssistant, { title: 'AI Business Assistant' });
+  router.register('#/assistant', mountAssistant, { title: 'PRAVAH AI Assistant' });
   router.register('#/prediction', mountPrediction, { title: 'Sales & Profit Forecast' });
   router.register('#/comparison', mountComparison, { title: 'Period-over-Period Comparison' });
   router.register('#/suggestions', mountSuggestions, { title: 'AI Strategic Suggestions' });
@@ -87,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   router.register('#/suppliers', mountSuppliers, { title: 'Supplier & Vendor Accounts' });
   router.register('#/employees', mountEmployees, { title: 'Workforce & Payroll Management' });
   router.register('#/pricing', mountPricing, { title: 'Product Pricing & Margin Calculator' });
-  router.register('#/import-export', mountImportExport, { title: 'Import & Export Landed Cost Calculator' });
+  router.register('#/import-export', mountImportExport, { title: 'PRAVAH Exim Landed Cost' });
   router.register('#/reminders', mountReminders, { title: 'Business Reminders & Compliance' });
   router.register('#/goals', mountGoals, { title: 'Business Goal Tracker' });
   router.register('#/documents', mountDocuments, { title: 'Document Vault & File Storage' });
@@ -110,13 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. User Sign Out
+  // 3. Stateful User Sign Out
   const logoutBtn = document.getElementById('btn-sidebar-logout');
   if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      api.setSession(null, null);
-      ui.toast('You have successfully signed out.', 'info');
-      window.location.hash = '#/login';
+    logoutBtn.addEventListener('click', async () => {
+      await api.logout();
+      ui.toast('Signed out securely.', 'info');
     });
   }
 
@@ -132,10 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderMatches = (query) => {
       const q = query.trim().toLowerCase();
-      if (!q) {
-        closeDropdown();
-        return [];
-      }
+      if (!q) { closeDropdown(); return []; }
 
       const matches = MODULE_DIRECTORY.filter(m =>
         m.title.toLowerCase().includes(q) ||
@@ -178,19 +194,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    searchInput.addEventListener('input', () => {
-      renderMatches(searchInput.value);
-    });
-
-    searchInput.addEventListener('blur', () => {
-      setTimeout(closeDropdown, 140);
-    });
-
+    searchInput.addEventListener('input', () => renderMatches(searchInput.value));
+    searchInput.addEventListener('blur', () => setTimeout(closeDropdown, 140));
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         const query = searchInput.value.trim().toLowerCase();
         if (!query) return;
-
         const matches = renderMatches(query);
         if (matches.length > 0) {
           window.location.hash = matches[0].path;
@@ -204,7 +213,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Update Quick Badges (Low stock & Reminders)
+  // 5. Sync User Snippet & Alert Badges
+  syncSidebarUser();
+  window.addEventListener('pravah-auth-changed', syncSidebarUser);
   updateGlobalAlertBadges();
   window.addEventListener('hashchange', () => {
     if (api.isAuthenticated()) updateGlobalAlertBadges();
@@ -223,7 +234,6 @@ async function updateGlobalAlertBadges() {
       api.get('/api/reminders')
     ]);
 
-    // Low stock badge
     if (lowStockData.status === 'fulfilled' && lowStockData.value) {
       const items = lowStockData.value.lowStockItems || lowStockData.value.items || [];
       const count = items.length;
@@ -232,21 +242,14 @@ async function updateGlobalAlertBadges() {
       const topbarCount = document.getElementById('topbar-lowstock-count');
 
       if (count > 0) {
-        if (sidebarBadge) {
-          sidebarBadge.textContent = count;
-          sidebarBadge.style.display = 'inline-block';
-        }
-        if (topbarPill && topbarCount) {
-          topbarCount.textContent = `${count} item${count > 1 ? 's' : ''} low`;
-          topbarPill.style.display = 'inline-flex';
-        }
+        if (sidebarBadge) { sidebarBadge.textContent = count; sidebarBadge.style.display = 'inline-block'; }
+        if (topbarPill && topbarCount) { topbarCount.textContent = `${count} item${count > 1 ? 's' : ''} low`; topbarPill.style.display = 'inline-flex'; }
       } else {
         if (sidebarBadge) sidebarBadge.style.display = 'none';
         if (topbarPill) topbarPill.style.display = 'none';
       }
     }
 
-    // Reminders badge (backend uses is_done and pendingCount)
     if (reminderData.status === 'fulfilled' && reminderData.value) {
       const reminders = reminderData.value.reminders || reminderData.value || [];
       const pendingCount = typeof reminderData.value.pendingCount === 'number'

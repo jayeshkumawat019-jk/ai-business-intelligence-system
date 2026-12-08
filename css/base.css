@@ -1,32 +1,36 @@
-/* css/base.css - Enterprise Design Tokens, Typography & Reset */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* css/base.css - PRAVAH Unified Design System Tokens, Typography & Reset */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Surface & Background Palette (Clean White & Soft Corporate Off-White) */
-  --bg-app: #F6F8FB;
+  /* Workspace Surface & Neutral Scale */
+  --bg-app: #F5F7FA;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F1F5FA;
+  --bg-surface-alt: #EDF2F7;
   --bg-sidebar: #FFFFFF;
   --bg-topbar: #FFFFFF;
   --bg-card: #FFFFFF;
+  --bg-obsidian: #050A14;
+  --bg-maritime: #081226;
+
   --border-subtle: #E2E8F0;
   --border-strong: #CBD5E1;
   --border-color: #CBD5E1;
 
-  /* Typography Hierarchy */
-  --brand-navy: #071D49;
+  /* PRAVAH Typography Palette */
+  --brand-navy: #061D5E;
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
   --text-on-dark: #FFFFFF;
 
-  /* Corporate Blue Brand Accents */
-  --accent-primary: #0B3B91;
-  --accent-electric: #0044CC;
-  --accent-hover: #072B6E;
-  --accent-subtle: #EDF3FC;
-  --accent-border: #C3D6F5;
-  --color-primary: #0B3B91;
+  /* PRAVAH Industrial Cobalt & Maritime Blue Accents */
+  --accent-primary: #0038B8;
+  --accent-electric: #1D4ED8;
+  --accent-hover: #061D5E;
+  --accent-subtle: #EAF0FB;
+  --accent-border: #C3D4F7;
+  --accent-steel: #6498C6;
+  --color-primary: #0038B8;
 
   /* Semantic Status Tokens */
   --status-success-bg: #ECFDF5;
@@ -35,33 +39,34 @@
   --status-warning-text: #B45309;
   --status-danger-bg: #FEF2F2;
   --status-danger-text: #B91C1C;
-  --status-info-bg: #EFF6FF;
-  --status-info-text: #1D4ED8;
+  --status-info-bg: #EAF0FB;
+  --status-info-text: #0038B8;
 
-  /* Enterprise Chart Palette (Corporate Blue First) */
-  --chart-color-1: #0B3B91;
-  --chart-color-2: #2563EB;
-  --chart-color-3: #0284C7;
+  /* Chart Palette */
+  --chart-color-1: #0038B8;
+  --chart-color-2: #061D5E;
+  --chart-color-3: #28589E;
   --chart-color-4: #059669;
   --chart-color-5: #D97706;
   --chart-color-6: #DC2626;
-  --chart-color-7: #475569;
+  --chart-color-7: #4A5364;
 
-  /* Subtle Architectural Elevation */
-  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 14px 28px -6px rgba(7, 29, 73, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  /* Architectural Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(5, 10, 20, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(6, 29, 94, 0.07), 0 2px 4px -2px rgba(5, 10, 20, 0.03);
+  --shadow-lg: 0 16px 34px -8px rgba(6, 29, 94, 0.14), 0 4px 12px -4px rgba(5, 10, 20, 0.06);
 
-  /* Crisp Corporate Geometry (No excessive bubbly radii) */
-  --radius-xs: 4px;
-  --radius-sm: 5px;
+  /* Crisp Industrial Geometry */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-full: 9999px;
-  --sidebar-width: 264px;
+  --sidebar-width: 266px;
   --topbar-height: 64px;
 
-  /* Enterprise Font Stack */
+  /* Font Stacks */
+  --font-editorial: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -114,7 +119,6 @@ img, svg {
   outline-offset: 2px;
 }
 
-/* Subtle Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -124,7 +128,7 @@ img, svg {
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;

@@ -223,11 +223,49 @@ function getInitialSeedData() {
       { id: 'sal01', employee_id: 'b1a10001-0000-0000-0000-000000000001', month: '2026-10', working_days: 30, present_days: 30, absent_days: 0, base_salary: 35000, allowances: 5000, deductions: 2000, loss_of_pay: 0, net_salary: 38000, payment_date: '2026-11-05', status: 'Paid' },
       { id: 'sal02', employee_id: 'b1a10001-0000-0000-0000-000000000002', month: '2026-10', working_days: 30, present_days: 29, absent_days: 1, base_salary: 28000, allowances: 4000, deductions: 1800, loss_of_pay: 933.33, net_salary: 29266.67, payment_date: '2026-11-05', status: 'Paid' },
       { id: 'sal03', employee_id: 'b1a10001-0000-0000-0000-000000000003', month: '2026-10', working_days: 30, present_days: 30, absent_days: 0, base_salary: 24000, allowances: 3000, deductions: 1500, loss_of_pay: 0, net_salary: 25500, payment_date: '2026-11-05', status: 'Paid' }
-    ]
+    ],
+    users: [
+      {
+        id: '00000000-0000-0000-0000-000000000001',
+        full_name: 'Authorized Administrator',
+        email: 'admin@pravah.local',
+        email_verified: true,
+        mobile_number: null,
+        mobile_verified: false,
+        password_hash: null,
+        avatar_url: null,
+        job_title: 'System Administrator',
+        company: 'PRAVAH Enterprise',
+        auth_providers: ['admin_password'],
+        google_sub: null,
+        role: 'business_owner',
+        status: 'active',
+        last_login_at: null,
+        created_at: '2025-11-01T00:00:00Z',
+        updated_at: '2025-11-01T00:00:00Z'
+      }
+    ],
+    auth_challenges: [],
+    user_sessions: [],
+    ai_conversations: [],
+    ai_messages: [],
+    inquiries: []
   };
 }
 
 let localMemoryDb = null;
+
+function ensureSchemaTables(store) {
+  const defaults = getInitialSeedData();
+  let changed = false;
+  for (const key of ['users', 'auth_challenges', 'user_sessions', 'ai_conversations', 'ai_messages', 'inquiries']) {
+    if (!Array.isArray(store[key])) {
+      store[key] = defaults[key] || [];
+      changed = true;
+    }
+  }
+  return changed;
+}
 
 function loadLocalStore() {
   if (localMemoryDb) return localMemoryDb;
@@ -235,6 +273,7 @@ function loadLocalStore() {
     if (fs.existsSync(LOCAL_STORE_FILE)) {
       const content = fs.readFileSync(LOCAL_STORE_FILE, 'utf-8');
       localMemoryDb = JSON.parse(content);
+      if (ensureSchemaTables(localMemoryDb)) saveLocalStore();
       return localMemoryDb;
     }
   } catch (err) {

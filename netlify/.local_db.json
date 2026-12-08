@@ -1576,5 +1576,218 @@
       "payment_date": "2026-11-05",
       "status": "Paid"
     }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "full_name": "Authorized Administrator",
+      "email": "admin@pravah.local",
+      "email_verified": true,
+      "mobile_number": null,
+      "mobile_verified": false,
+      "password_hash": null,
+      "avatar_url": null,
+      "job_title": "System Administrator",
+      "company": "PRAVAH Enterprise",
+      "auth_providers": [
+        "admin_password"
+      ],
+      "google_sub": null,
+      "role": "business_owner",
+      "status": "active",
+      "last_login_at": "2026-12-08T10:54:51.119Z",
+      "created_at": "2025-11-01T00:00:00Z",
+      "updated_at": "2026-12-08T10:54:51.121Z"
+    },
+    {
+      "id": "02bf51c9-f49c-4b60-8d15-572bc8f11121",
+      "created_at": "2026-12-08T10:54:51.792Z",
+      "full_name": "Pravah Lead Operator",
+      "email": "test.operator.1796727291713@pravah.test",
+      "email_verified": false,
+      "mobile_number": null,
+      "mobile_verified": false,
+      "password_hash": "scrypt:2257aab66b268f69ed948d1bfa6b791c:a4b3881db64e6435651e6ccef9cddc1a02ab75a2cdc47d5ea3fa75f28085cd58e62aee7258917a29c89a1084123bd4c704d3ce9cb7bf0d2667fb6a124b2cca8c",
+      "company": "Pravah Trade",
+      "job_title": "Logistics Lead",
+      "auth_providers": [
+        "email"
+      ],
+      "role": "analyst",
+      "status": "active",
+      "last_login_at": "2026-12-08T10:54:52.209Z",
+      "updated_at": "2026-12-08T10:54:52.209Z"
+    },
+    {
+      "id": "517ab1c9-e3b6-4cf2-be57-a8e4c1291e25",
+      "created_at": "2026-12-08T10:56:20.222Z",
+      "full_name": "Probe User",
+      "email": "probe_1796727380165@pravah.test",
+      "email_verified": false,
+      "mobile_number": null,
+      "mobile_verified": false,
+      "password_hash": "scrypt:6e6fdf2cf3cbf2b24eecc5c32401c4a2:259b148ed7ea7805aca7d56cb8c083b05840cc25861e00faae076273625a51e87fdf050a5fc6b07d48996024b3e1564d687deab9dcbaf392f431bc35ae6dc20c",
+      "company": "",
+      "job_title": "",
+      "auth_providers": [
+        "email"
+      ],
+      "role": "analyst",
+      "status": "active",
+      "last_login_at": "2026-12-08T10:56:20.224Z",
+      "updated_at": "2026-12-08T10:56:20.224Z"
+    },
+    {
+      "id": "99978e38-142d-4b27-8851-3aff2b15a4fc",
+      "created_at": "2026-12-08T10:56:31.437Z",
+      "full_name": "Probe User",
+      "email": "probe_1796727391403@pravah.test",
+      "email_verified": false,
+      "mobile_number": null,
+      "mobile_verified": false,
+      "password_hash": "scrypt:f51830bb1c492322a24951330ce1c569:e0b2096503d99f7307a9625905de9efa6964b52b9b0a0e8123dd2d2eb642d1802ef03a3a27ad0f774f25efeeec8759dc3706c7012926ce763ba8cd645c29b935",
+      "company": "",
+      "job_title": "",
+      "auth_providers": [
+        "email"
+      ],
+      "role": "analyst",
+      "status": "active",
+      "last_login_at": "2026-12-08T10:56:31.438Z",
+      "updated_at": "2026-12-08T10:56:31.438Z"
+    }
+  ],
+  "auth_challenges": [],
+  "user_sessions": [
+    {
+      "id": "d270010c-2602-42f4-96c0-a99804ff3d0b",
+      "created_at": "2026-12-08T10:54:51.124Z",
+      "user_id": "00000000-0000-0000-0000-000000000001",
+      "provider": "admin_password",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:54:51.121Z",
+      "revoked_at": null,
+      "last_seen_at": "2026-12-08T10:54:51.119Z"
+    },
+    {
+      "id": "50943558-2516-4dff-b1be-7ac5b88e6612",
+      "created_at": "2026-12-08T10:54:51.799Z",
+      "user_id": "02bf51c9-f49c-4b60-8d15-572bc8f11121",
+      "provider": "email",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:54:51.796Z",
+      "revoked_at": null,
+      "last_seen_at": "2026-12-08T10:54:51.796Z"
+    },
+    {
+      "id": "5c40bea1-aa8a-47d3-80b7-f3dc498d2b90",
+      "created_at": "2026-12-08T10:54:51.971Z",
+      "user_id": "02bf51c9-f49c-4b60-8d15-572bc8f11121",
+      "provider": "email",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:54:51.969Z",
+      "revoked_at": "2026-12-08T10:54:52.227Z",
+      "last_seen_at": "2026-12-08T10:54:51.969Z",
+      "updated_at": "2026-12-08T10:54:52.227Z"
+    },
+    {
+      "id": "664dddd8-4351-4c98-b660-7e6c1d5e8e85",
+      "created_at": "2026-12-08T10:54:52.210Z",
+      "user_id": "02bf51c9-f49c-4b60-8d15-572bc8f11121",
+      "provider": "email",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:54:52.209Z",
+      "revoked_at": null,
+      "last_seen_at": "2026-12-08T10:54:52.209Z"
+    },
+    {
+      "id": "41a70bc0-b0f5-4fb7-a5d6-61a1e2256969",
+      "created_at": "2026-12-08T10:56:20.225Z",
+      "user_id": "517ab1c9-e3b6-4cf2-be57-a8e4c1291e25",
+      "provider": "email",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:56:20.224Z",
+      "revoked_at": "2026-12-08T10:56:20.262Z",
+      "last_seen_at": "2026-12-08T10:56:20.224Z",
+      "updated_at": "2026-12-08T10:56:20.263Z"
+    },
+    {
+      "id": "cc48352f-6e23-45ef-b114-cc328fb99ae8",
+      "created_at": "2026-12-08T10:56:31.439Z",
+      "user_id": "99978e38-142d-4b27-8851-3aff2b15a4fc",
+      "provider": "email",
+      "user_agent": "Web Client",
+      "ip_address": "local",
+      "expires_at": "2026-12-08T18:56:31.438Z",
+      "revoked_at": "2026-12-08T10:56:31.471Z",
+      "last_seen_at": "2026-12-08T10:56:31.438Z",
+      "updated_at": "2026-12-08T10:56:31.471Z"
+    }
+  ],
+  "ai_conversations": [
+    {
+      "id": "a3105e33-178f-4915-8406-9f656f7df57d",
+      "created_at": "2026-12-08T10:56:20.255Z",
+      "user_id": "517ab1c9-e3b6-4cf2-be57-a8e4c1291e25",
+      "title": "Probe Thread",
+      "model": "gemini-2.5-flash",
+      "updated_at": "2026-12-08T10:56:20.255Z"
+    },
+    {
+      "id": "1d285b2f-3b6d-4936-90d6-c9678ef09d15",
+      "created_at": "2026-12-08T10:56:31.463Z",
+      "user_id": "99978e38-142d-4b27-8851-3aff2b15a4fc",
+      "title": "Probe Thread",
+      "model": "gemini-2.5-flash",
+      "updated_at": "2026-12-08T10:56:31.463Z"
+    }
+  ],
+  "ai_messages": [],
+  "inquiries": [
+    {
+      "id": "e85fe2c0-e52c-445d-8aaf-c2db6968fbf2",
+      "created_at": "2026-12-08T10:54:52.225Z",
+      "name": "Arjun Mehta",
+      "company": "NavPort Exports",
+      "email": "arjun@navport.in",
+      "scope": "Ocean Freight & Exim",
+      "message": "Need container landed cost analytics for JNPT.",
+      "status": "new"
+    },
+    {
+      "id": "0d33ffb9-949c-4b8a-abb5-6094d9164f9a",
+      "created_at": "2026-12-08T10:55:52.633Z",
+      "name": "Probe Lead",
+      "company": "Maritime Test Ltd",
+      "email": "lead@example.com",
+      "scope": "General Inquiry",
+      "message": "Testing inquiry submission persistence via HTTP probe.",
+      "status": "new"
+    },
+    {
+      "id": "73b46107-58dd-4f39-987c-784232ebff49",
+      "created_at": "2026-12-08T10:56:20.259Z",
+      "name": "Probe Lead",
+      "company": "Maritime Test Ltd",
+      "email": "lead@example.com",
+      "scope": "General Inquiry",
+      "message": "Testing inquiry submission persistence via HTTP probe.",
+      "status": "new"
+    },
+    {
+      "id": "925366de-3b60-44b3-8b5d-0bea5f5f4bfa",
+      "created_at": "2026-12-08T10:56:31.468Z",
+      "name": "Probe Lead",
+      "company": "Maritime Test Ltd",
+      "email": "lead@example.com",
+      "scope": "General Inquiry",
+      "message": "Testing inquiry submission persistence via HTTP probe.",
+      "status": "new"
+    }
   ]
 }

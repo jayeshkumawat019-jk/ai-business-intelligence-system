@@ -1,4 +1,4 @@
-// js/router.js - Hash-Based SPA Router for All 25 Business Intelligence Modules + 3D Trade Port
+// js/router.js - Hash-Based SPA Router for PRAVAH Public 3D World, Auth & 25 Business Modules
 
 import { api } from './api.js';
 import { charts } from './charts.js';
@@ -7,6 +7,8 @@ import { portWorld } from './port/portWorld.js';
 
 const routes = new Map();
 let currentRouteCleanups = [];
+
+const PUBLIC_ROUTES = new Set(['#/', '#/home', '#/login']);
 
 export const router = {
   register(path, moduleHandler, meta = {}) {
@@ -20,11 +22,13 @@ export const router = {
   },
 
   async navigate(hash) {
-    const cleanHash = (hash || window.location.hash || '#/dashboard').split('?')[0];
+    let cleanHash = (hash || window.location.hash || '').split('?')[0];
+    if (!cleanHash || cleanHash === '#' || cleanHash === '#/') {
+      cleanHash = api.isAuthenticated() ? '#/dashboard' : '#/home';
+    }
 
-    // Auth Guard
     const isAuth = api.isAuthenticated();
-    if (!isAuth && cleanHash !== '#/login') {
+    if (!isAuth && !PUBLIC_ROUTES.has(cleanHash)) {
       window.location.hash = '#/login';
       return;
     }
@@ -33,67 +37,80 @@ export const router = {
       return;
     }
 
-    const routeEntry = routes.get(cleanHash) || routes.get('#/dashboard');
+    const routeEntry = routes.get(cleanHash) || routes.get(isAuth ? '#/dashboard' : '#/home');
     if (!routeEntry) {
       console.warn(`Route ${cleanHash} not found.`);
       return;
     }
 
-    // Run cleanups from previous page
     while (currentRouteCleanups.length > 0) {
       const cleanup = currentRouteCleanups.pop();
       try { cleanup(); } catch (e) {}
     }
     charts.destroyAll();
 
-    // Toggle app layout vs login screen
-    const appContainer = document.getElementById('app-container');
+    const publicContainer = document.getElementById('public-screen');
     const loginContainer = document.getElementById('login-screen');
+    const appContainer = document.getElementById('app-container');
     const sidebar = document.getElementById('sidebar');
     const overlay = document.querySelector('.sidebar-overlay');
 
-    if (cleanHash === '#/login') {
+    if (cleanHash === '#/home' || cleanHash === '#/') {
       try { portWorld.setSuspended(true); } catch (e) {}
       document.body.classList.remove('immersive-3d-active', 'port-cinema-mode');
       if (appContainer) appContainer.style.display = 'none';
-      if (loginContainer) loginContainer.style.display = 'flex';
-      await routeEntry.handler(loginContainer);
-      return;
-    } else {
       if (loginContainer) loginContainer.style.display = 'none';
-      if (appContainer) appContainer.style.display = 'flex';
-      try { portWorld.focusModule(cleanHash); } catch (e) {}
+      if (publicContainer) {
+        publicContainer.style.display = 'block';
+        await routeEntry.handler(publicContainer);
+        window.scrollTo(0, 0);
+      }
+      return;
     }
 
-    // Update Sidebar active state
+    if (cleanHash === '#/login') {
+      try { portWorld.setSuspended(true); } catch (e) {}
+      document.body.classList.remove('immersive-3d-active', 'port-cinema-mode', 'pravah-public-active');
+      if (publicContainer) publicContainer.style.display = 'none';
+      if (appContainer) appContainer.style.display = 'none';
+      if (loginContainer) {
+        loginContainer.style.display = 'flex';
+        await routeEntry.handler(loginContainer);
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+
+    // Authenticated Private Intelligence Workspace
+    document.body.classList.remove('pravah-public-active');
+    if (publicContainer) {
+      publicContainer.style.display = 'none';
+      publicContainer.innerHTML = '';
+    }
+    if (loginContainer) loginContainer.style.display = 'none';
+    if (appContainer) appContainer.style.display = 'flex';
+    try { portWorld.focusModule(cleanHash); } catch (e) {}
+
     document.querySelectorAll('.nav-item').forEach(item => {
       const href = item.getAttribute('href');
-      if (href === cleanHash) {
-        item.classList.add('active');
-      } else {
-        item.classList.remove('active');
-      }
+      item.classList.toggle('active', href === cleanHash);
     });
 
-    // Close mobile sidebar if open
     if (sidebar && sidebar.classList.contains('open')) {
       sidebar.classList.remove('open');
       if (overlay) overlay.classList.remove('active');
     }
 
-    // Update Topbar Title Breadcrumb
     const breadcrumb = document.getElementById('page-breadcrumb');
     if (breadcrumb && routeEntry.meta.title) {
       breadcrumb.textContent = routeEntry.meta.title;
     }
 
-    // Mount View safely with isolated error boundary
     const routerView = document.getElementById('router-view');
     if (routerView) {
       routerView.classList.remove('route-entering');
       void routerView.offsetWidth;
       routerView.classList.add('route-entering');
-
       routerView.innerHTML = ui.renderLoadingState('Loading module data...');
 
       try {
@@ -117,8 +134,7 @@ export const router = {
       this.navigate(window.location.hash);
     });
 
-    // Initial load
-    const initialHash = window.location.hash || (api.isAuthenticated() ? '#/dashboard' : '#/login');
+    const initialHash = window.location.hash || (api.isAuthenticated() ? '#/dashboard' : '#/home');
     this.navigate(initialHash);
   }
 };

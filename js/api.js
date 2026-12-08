@@ -1,4 +1,4 @@
-// js/api.js - Central API Client with JWT Auth, Error Handling & Session Storage
+// js/api.js - Central API Client with JWT Auth, Stateful Logout, Streaming & Error Handling
 
 const TOKEN_KEY = 'ai_bi_auth_token';
 const USER_KEY = 'ai_bi_auth_user';
@@ -6,7 +6,6 @@ const USER_KEY = 'ai_bi_auth_user';
 let memoryToken = null;
 let memoryUser = null;
 
-// Initialize token from sessionStorage safely
 try {
   memoryToken = sessionStorage.getItem(TOKEN_KEY);
   const rawUser = sessionStorage.getItem(USER_KEY);
@@ -40,11 +39,25 @@ export const api = {
         sessionStorage.removeItem(USER_KEY);
       }
     } catch (e) {}
+    window.dispatchEvent(new CustomEvent('pravah-auth-changed', { detail: { user } }));
   },
 
-  logout() {
-    this.setSession(null, null);
-    window.location.hash = '#/login';
+  async logout() {
+    try {
+      if (memoryToken) {
+        await fetch('/api/auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${memoryToken}`
+          },
+          body: JSON.stringify({ action: 'logout' })
+        }).catch(() => {});
+      }
+    } finally {
+      this.setSession(null, null);
+      window.location.hash = '#/login';
+    }
   },
 
   async request(endpoint, options = {}) {
@@ -71,9 +84,9 @@ export const api = {
         headers
       });
 
-      // Handle 401 Unauthorized centrally
       if (response.status === 401) {
-        if (!url.includes('/api/auth') && window.location.hash !== '#/login') {
+        const hash = window.location.hash || '#/home';
+        if (!url.includes('/api/auth') && !hash.startsWith('#/login') && !hash.startsWith('#/home')) {
           this.setSession(null, null);
           window.location.hash = '#/login';
           throw new Error('Your session has expired. Please sign in again.');
@@ -107,8 +120,9 @@ export const api = {
     return this.request(url, { method: 'GET' });
   },
 
-  post(endpoint, data) {
+  post(endpoint, data, extraOptions = {}) {
     return this.request(endpoint, {
+      ...extraOptions,
       method: 'POST',
       body: data
     });
@@ -128,7 +142,15 @@ export const api = {
   },
 
   async login(password) {
-    const data = await this.post('/api/auth', { password });
+    const data = await this.post('/api/auth', { action: 'admin_password', password });
+    if (data?.token) {
+      this.setSession(data.token, data.user);
+    }
+    return data;
+  },
+
+  async authAction(action, payload = {}) {
+    const data = await this.post('/api/auth', { action, ...payload });
     if (data?.token) {
       this.setSession(data.token, data.user);
     }

@@ -1,0 +1,481 @@
+/* css/pravah-public.css - PRAVAH Continuous 3D Public Global Trade World & Editorial Architecture */
+
+body.pravah-public-active {
+  background: #050A14;
+  color: #F8FAFC;
+}
+
+#pravah-public-root {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: #050A14;
+  color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Single Persistent 3D WebGL Viewport */
+#pravah-world-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 55% 32%, #132C5C 0%, #050A14 78%);
+  pointer-events: auto;
+}
+
+#pravah-world-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Cinematic Atmospheric Framing Vignette */
+.pravah-world-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 20, 0.56) 0%, rgba(5, 10, 20, 0.08) 22%, rgba(5, 10, 20, 0.08) 76%, rgba(5, 10, 20, 0.68) 100%);
+}
+
+/* Aviation Preloader / Intro Overlay */
+.pravah-intro-hud {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+.pravah-intro-pill {
+  background: rgba(5, 10, 20, 0.84);
+  border: 1px solid rgba(159, 195, 219, 0.25);
+  color: #E7F0F5;
+  padding: 0.48rem 0.9rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.pravah-intro-pill:hover {
+  background: #0038B8;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+/* Fixed Corporate Header (United Carriers Editorial Discipline) */
+.pravah-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.25rem;
+  background: rgba(5, 10, 20, 0.78);
+  border-bottom: 1px solid rgba(159, 195, 219, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pravah-header.scrolled {
+  background: rgba(5, 10, 20, 0.94);
+  border-bottom-color: rgba(159, 195, 219, 0.22);
+}
+
+.pravah-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.pravah-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pravah-nav-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #CBD5E1;
+  transition: color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pravah-nav-link:hover,
+.pravah-nav-link.active {
+  color: #FFFFFF;
+}
+
+.pravah-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pravah-btn-outline-light {
+  padding: 0.48rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.pravah-btn-outline-light:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pravah-btn-primary {
+  padding: 0.5rem 1.1rem;
+  border-radius: 4px;
+  border: 1px solid #0038B8;
+  background: #0038B8;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.pravah-btn-primary:hover {
+  background: #1D4ED8;
+}
+
+.pravah-mobile-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pravah-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: #050A14;
+  border-bottom: 1px solid rgba(159, 195, 219, 0.2);
+  padding: 1.25rem 1.5rem;
+  z-index: 49;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pravah-mobile-drawer.open {
+  display: flex;
+}
+
+/* Environment Telemetry Strip (Fixed Bottom Left) */
+.pravah-telemetry-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 28px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(5, 10, 20, 0.86);
+  border: 1px solid rgba(159, 195, 219, 0.22);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.pravah-env-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #93C5FD;
+  letter-spacing: 0.1em;
+}
+
+.pravah-env-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.pravah-env-progress {
+  width: 72px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.pravah-env-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #60A5FA;
+  transition: width 0.12s linear;
+}
+
+/* Continuous Scroll Story Container */
+#pravah-story-stream {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pravah-stage {
+  min-height: 100vh;
+  padding: 6.5rem 2.75rem 5rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.pravah-stage-hero {
+  align-items: flex-end;
+  padding-bottom: 6.5rem;
+}
+
+.pravah-stage-left { justify-content: flex-start; }
+.pravah-stage-right { justify-content: flex-end; }
+.pravah-stage-center { justify-content: center; }
+
+/* Editorial Panels (Contrast Balanced & Accessible) */
+.pravah-editorial-box {
+  pointer-events: auto;
+  max-width: 560px;
+  width: 100%;
+  background: rgba(5, 10, 20, 0.82);
+  border: 1px solid rgba(159, 195, 219, 0.22);
+  border-left: 4px solid #0038B8;
+  border-radius: 4px;
+  padding: 2rem 2.25rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.pravah-editorial-box-light {
+  pointer-events: auto;
+  max-width: 1120px;
+  width: 100%;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  border-top: 4px solid #0038B8;
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-shadow: 0 24px 56px rgba(5, 10, 20, 0.35);
+}
+
+.pravah-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  margin-bottom: 0.85rem;
+}
+
+.pravah-editorial-box-light .pravah-kicker {
+  color: #0038B8;
+}
+
+.pravah-display-h1 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.pravah-display-h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.pravah-editorial-box-light .pravah-display-h2 {
+  color: #061D5E;
+}
+
+.pravah-lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #CBD5E1;
+  margin-bottom: 1.35rem;
+}
+
+.pravah-editorial-box-light .pravah-lead {
+  color: #475569;
+}
+
+.pravah-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.pravah-spec-item {
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(159, 195, 219, 0.18);
+  border-radius: 4px;
+}
+
+.pravah-editorial-box-light .pravah-spec-item {
+  background: #F5F7FA;
+  border: 1px solid #E2E8F0;
+}
+
+.pravah-spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #93C5FD;
+  margin-bottom: 0.25rem;
+}
+
+.pravah-editorial-box-light .pravah-spec-label {
+  color: #64748B;
+}
+
+.pravah-spec-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.pravah-editorial-box-light .pravah-spec-val {
+  color: #061D5E;
+}
+
+/* Service Pillars Split Layout */
+.pravah-services-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.pravah-service-cell {
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid #061D5E;
+  padding: 1.35rem;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.pravah-service-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0038B8;
+  margin-bottom: 0.45rem;
+  display: inline-block;
+}
+
+/* Accessible FAQ Accordion */
+.pravah-faq-item {
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.pravah-faq-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.05rem 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #061D5E;
+  cursor: pointer;
+}
+
+.pravah-faq-body {
+  display: none;
+  padding-bottom: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.pravah-faq-item.open .pravah-faq-body {
+  display: block;
+}
+
+/* Comprehensive Corporate Footer */
+.pravah-footer {
+  position: relative;
+  z-index: 12;
+  pointer-events: auto;
+  background: #050A14;
+  border-top: 1px solid rgba(159, 195, 219, 0.2);
+  color: #CBD5E1;
+  padding: 4rem 2.75rem 2.5rem;
+}
+
+.pravah-footer-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+  .pravah-header-nav { display: none; }
+  .pravah-mobile-toggle { display: inline-flex; }
+  .pravah-footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .pravah-header { padding: 0 1.15rem; }
+  .pravah-stage { padding: 5.5rem 1rem 5.5rem; }
+  .pravah-editorial-box, .pravah-editorial-box-light { padding: 1.5rem; }
+  .pravah-telemetry-bar { left: 12px; bottom: 12px; }
+  .pravah-intro-hud { right: 12px; bottom: 12px; }
+  .pravah-footer-grid { grid-template-columns: 1fr; }
+}

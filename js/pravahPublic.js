@@ -340,7 +340,7 @@ export async function mountPravahPublic(container) {
                   <textarea class="form-textarea" id="inq-message" rows="3" required placeholder="Describe your cargo corridor, data integration, or platform question..."></textarea>
                 </div>
                 <div style="grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
-                  <span style="font-size:0.75rem; color:#64748B;">Stored securely via serverless validation (`/api/inquiries`).</span>
+                  <span style="font-size:0.75rem; color:#64748B;">Stored securely via serverless validation (<code>/api/inquiries</code>).</span>
                   <button type="submit" class="pravah-btn-primary" id="btn-submit-inquiry" style="padding:0.7rem 1.5rem;">Submit Enquiry</button>
                 </div>
               </form>
@@ -547,9 +547,9 @@ async function loadPublicTelemetry(container, isAuth) {
   const aiStatusEl = container.querySelector('#pub-ai-status');
   const kpiEl = container.querySelector('#pub-kpi-summary');
   try {
-    const authInfo = await api.get('/api/auth').catch(() => null);
+    const authInfo = await api.get('/api/auth', { providers: 1 }).catch(() => null);
     if (aiStatusEl) {
-      if (authInfo && authInfo.user) {
+      if (authInfo && authInfo.authenticated && authInfo.user) {
         aiStatusEl.textContent = 'PRAVAH AI Online (Session Verified)';
       } else {
         aiStatusEl.textContent = 'Protected (Sign in required)';

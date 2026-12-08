@@ -62,8 +62,18 @@ export const router = {
       if (loginContainer) loginContainer.style.display = 'none';
       if (publicContainer) {
         publicContainer.style.display = 'block';
-        await routeEntry.handler(publicContainer);
-        window.scrollTo(0, 0);
+        try {
+          await routeEntry.handler(publicContainer);
+          window.scrollTo(0, 0);
+        } catch (err) {
+          console.error('Error rendering public route:', err);
+          ui.renderErrorCard(
+            publicContainer,
+            'Public Experience Notice',
+            err.message || 'Unable to load the public view right now.',
+            () => this.navigate(cleanHash)
+          );
+        }
       }
       return;
     }
@@ -71,12 +81,25 @@ export const router = {
     if (cleanHash === '#/login') {
       try { portWorld.setSuspended(true); } catch (e) {}
       document.body.classList.remove('immersive-3d-active', 'port-cinema-mode', 'pravah-public-active');
-      if (publicContainer) publicContainer.style.display = 'none';
+      if (publicContainer) {
+        publicContainer.style.display = 'none';
+        publicContainer.innerHTML = '';
+      }
       if (appContainer) appContainer.style.display = 'none';
       if (loginContainer) {
         loginContainer.style.display = 'flex';
-        await routeEntry.handler(loginContainer);
-        window.scrollTo(0, 0);
+        try {
+          await routeEntry.handler(loginContainer);
+          window.scrollTo(0, 0);
+        } catch (err) {
+          console.error('Error rendering login route:', err);
+          ui.renderErrorCard(
+            loginContainer,
+            'Authentication View Notice',
+            err.message || 'Unable to load sign-in view right now.',
+            () => this.navigate(cleanHash)
+          );
+        }
       }
       return;
     }
